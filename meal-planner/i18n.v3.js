@@ -362,9 +362,16 @@ const fmtAmount=(label,unit)=>{
  if(unit==='adet')return label.replace(' adet',' pcs');
  return label.replace(/,(?=\d)/g,'.');
 };
+const formatAmount=(n,unit)=>{
+ if(language!=='en')return root.MealEngine.amountLabel(n,unit);
+ const big=(unit==='g'||unit==='ml')&&n>=1000;
+ const value=big?n/1000:n;
+ const label=big?(unit==='g'?'kg':'L'):unit==='adet'?'pcs':unit;
+ return new Intl.NumberFormat('en-US',{maximumFractionDigits:big?2:1}).format(value)+' '+label;
+};
 const packageLabel=g=>{
  if(language!=='en')return null;
- if(g.ingredient.loose)return fmtAmount(g.purchaseQuantity.toLocaleString('tr-TR')+' '+g.ingredient.unit,g.ingredient.unit)+' loose';
+ if(g.ingredient.loose)return formatAmount(g.purchaseQuantity,g.ingredient.unit)+' loose';
  return g.packs+' × '+(en.package[g.id]||g.ingredient.packageLabel);
 };
 const measure=(m)=>{
@@ -402,5 +409,5 @@ const translateStatic=()=>{
   for(const [key,value] of Object.entries(attrs))if(en.static[value])el.setAttribute(key,language==='en'?en.static[value]:value);
  }
 };
-root.MealI18n={set,get,t,ingredient,recipeName,recipeSteps,category,serving,group,fmtAmount,packageLabel,measure,weekDay,number,money,translateStatic,english:en};
+root.MealI18n={set,get,t,ingredient,recipeName,recipeSteps,category,serving,group,fmtAmount,formatAmount,packageLabel,measure,weekDay,number,money,translateStatic,english:en};
 })(globalThis);

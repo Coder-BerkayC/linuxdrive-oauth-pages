@@ -12,7 +12,7 @@ const dayName=i=>I.weekDay(i);
 const ingName=id=>I.ingredient(idx.ingredients[id]);
 const recipeName=r=>I.recipeName(r);
 const recipeSteps=r=>I.recipeSteps(r);
-const amount=(qty,unit)=>I.fmtAmount(E.amountLabel(qty,unit),unit);
+const amount=(qty,unit)=>I.formatAmount(qty,unit);
 const pack=g=>I.packageLabel(g)||E.packageLabel(g);
 const read=(key,fallback)=>{try{let v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{return fallback}};
 const write=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{showStatus('Tarayıcı kaydı yapılamadı')}};
@@ -269,8 +269,8 @@ function createBatchPanel(recipe,panel){
    const li=document.createElement('li');
    const original=amount(r.quantity,r.ingredient.unit);
    const kitchen=kitchenMeasure(r.id,r.quantity,r.ingredient.unit);
-   const amount=kitchen?kitchen.label+' ('+original+')':original;
-   const strong=document.createElement('strong');strong.textContent=amount;
+   const displayAmount=kitchen?kitchen.label+' ('+original+')':original;
+   const strong=document.createElement('strong');strong.textContent=displayAmount;
    li.append(strong,document.createTextNode(' '+ingName(r.id)));
    list.append(li);
   });
@@ -290,8 +290,16 @@ function createBatchPanel(recipe,panel){
    customBatchCounts.delete(recipe.id);input.value=String(planned);reset.disabled=true;paint(planned);
  });
 }
+function renderBatchSafely(recipe,panel){
+ try{createBatchPanel(recipe,panel)}catch(error){
+  console.error('Batch preparation:',error);panel.replaceChildren();
+  const notice=document.createElement('p');notice.className='note';notice.textContent=I.get()==='en'?'Batch calculation could not be loaded. Close and reopen this panel.':'Toplu hesap yüklenemedi. Bu bölümü kapatıp tekrar aç.';panel.append(notice);
+ }
+}
 function renderRecipes(){
- const container=$('recipeList');container.replaceChildren();
+ const container=$('recipeList');
+ const cards=document.createDocumentFragment();
+ const expanded=new Set(Array.from(container.querySelectorAll?.('details[open][data-recipe-id]')||[]).map(el=>el.dataset.recipeId));
  for(const recipe of catalog.recipes){
   const macro=recipeMacros(recipe),card=document.createElement('article');card.className='recipe';
   const head=document.createElement('div');head.className='recipehead';
@@ -306,7 +314,7 @@ function renderRecipes(){
   batchButton.setAttribute('aria-expanded',String(isOpen));
   const batchPanel=document.createElement('section');batchPanel.className='batch-panel';batchPanel.hidden=!isOpen;
   const panelId='batch-panel-'+recipe.id;batchPanel.id=panelId;batchButton.setAttribute('aria-controls',panelId);
-  if(isOpen)createBatchPanel(recipe,batchPanel);
+  if(isOpen)renderBatchSafely(recipe,batchPanel);
   batchButton.onclick=()=>{
     if(openBatchRecipes.has(recipe.id))openBatchRecipes.delete(recipe.id);
     else openBatchRecipes.add(recipe.id);
@@ -314,10 +322,10 @@ function renderRecipes(){
     batchButton.textContent=opened?I.t('Toplu hazırlığı kapat'):I.t('Toplu hazırla (')+number(E.plannedPortions(week.days,recipe.id))+')';
     batchButton.setAttribute('aria-expanded',String(opened));
     batchPanel.hidden=!opened;
-    if(opened)createBatchPanel(recipe,batchPanel);
+    if(opened)renderBatchSafely(recipe,batchPanel);
   };
   actions.append(batchButton);card.append(actions);
-  const details=document.createElement('details');const detailSummary=document.createElement('summary');detailSummary.textContent=I.t('Bir porsiyonluk tarif');
+  const details=document.createElement('details');details.dataset.recipeId=recipe.id;details.open=expanded.has(recipe.id);const detailSummary=document.createElement('summary');detailSummary.textContent=I.t('Bir porsiyonluk tarif');
   details.append(detailSummary);
   const h=document.createElement('h3');h.textContent=I.t('Bir porsiyon için');details.append(h);
   const ul=document.createElement('ul');
@@ -331,8 +339,9 @@ function renderRecipes(){
   details.append(ul);const st=document.createElement('h3');st.textContent=I.t('Hazırlık');details.append(st);
   const ol=document.createElement('ol');recipeSteps(recipe).forEach(step=>{const li=document.createElement('li');li.textContent=step;ol.append(li)});
   details.append(ol);card.append(details);
-  card.append(batchPanel);container.append(card);
+  card.append(batchPanel);cards.append(card);
  }
+ container.replaceChildren(cards);
 }
 function renderProfile(){
  $('goalCalories').value=profile.calories||'';
