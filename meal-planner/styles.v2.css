@@ -99,3 +99,14 @@ select,input[type="number"],input[type="search"]{border:1px solid #d4ddd3;backgr
 .training-note-label{display:block;font-size:12px;color:var(--sub);margin:10px 0}
 .training-note-label textarea{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;color:var(--ink);resize:vertical}
 #trainingCards ul{padding-left:22px;margin:8px 0}#trainingCards li{margin:4px 0}
+
+/* Keep exact batch quantities visible as their own dedicated section. */
+.batch-ingredients-title{margin-top:18px!important}
+.batch-amounts{display:block!important;background:#fff;border:1px solid #d4e1d1;border-radius:12px;padding:5px 11px!important;margin:10px 0 18px!important}
+.batch-amounts li{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(90px,1fr);align-items:start!important;gap:10px!important;padding:10px 2px!important}
+.batch-ingredient-name{min-width:0;overflow-wrap:anywhere}
+.batch-ingredient-values{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;gap:3px}
+.batch-exact-amount{display:block;font-size:15px}
+.batch-kitchen-amount{display:block;color:var(--sub);font-size:11px;overflow-wrap:anywhere;line-height:1.4}
+.release-label{font-size:11px;color:var(--sub);white-space:nowrap}
+@media(max-width:440px){.batch-amounts li{grid-template-columns:minmax(0,1fr) minmax(84px,1fr)}}

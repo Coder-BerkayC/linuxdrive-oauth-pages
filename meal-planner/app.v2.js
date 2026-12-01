@@ -251,10 +251,13 @@ function createBatchPanel(recipe,panel){
  reset.disabled=!hasCustom||planned===0;
  row.append(label,reset);panel.append(row);
  const summary=document.createElement('p');summary.className='batch-summary';panel.append(summary);
- const list=document.createElement('ul');list.className='batch-list';panel.append(list);
+ const ingredientTitle=document.createElement('h3');ingredientTitle.className='batch-ingredients-title';ingredientTitle.textContent=I.get()==='en'?'Total ingredients to prepare':'Toplu hazırlık malzemeleri';panel.append(ingredientTitle);
+ const ingredientHint=document.createElement('p');ingredientHint.className='small muted';ingredientHint.textContent=I.get()==='en'?'Exact recipe quantities before cooking, not rounded shopping packages.':'Pişirmeden önce gereken toplam miktarlar. Alışveriş paketlerine yuvarlanmaz.';panel.append(ingredientHint);
+ const list=document.createElement('ul');list.className='batch-list batch-amounts';list.setAttribute('aria-label',ingredientTitle.textContent);panel.append(list);
  const prepTitle=document.createElement('h3');prepTitle.textContent=I.t('Toplu hazırlık akışı');panel.append(prepTitle);
  const steps=document.createElement('ol');steps.className='batch-steps';
- recipeSteps(recipe).forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li)});
+ const batchSteps=recipe.id==='oats'?(I.get()==='en'?['Portion the oats, casein and cinnamon using the total quantities above.','Add milk to each serving and stir. Refrigerate for at least 4 hours.','Add the banana on the day of eating; keep chilled.']:['Yulaf, kazein ve tarçını yukarıdaki toplam miktarlara göre porsiyonla.','Her porsiyona süt ekleyip karıştır. En az 4 saat buzdolabında beklet.','Muzu tüketim günü ekle; soğuk tut.']):recipe.id==='snack'?(I.get()==='en'?['Wash the apples.','Divide the total almonds into the selected number of servings.']:['Elmaları yıka.','Toplam bademi seçilen porsiyon sayısına böl.']):recipeSteps(recipe);
+ batchSteps.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li)});
  panel.append(steps);
  const safety=document.createElement('p');safety.className='batch-safety';safety.textContent=batchSafetyText(recipe,portions);panel.append(safety);
  const help=document.createElement('p');help.className='batch-footnote';
@@ -264,16 +267,22 @@ function createBatchPanel(recipe,panel){
   const rows=E.batchIngredients(recipe,count,idx);
   const plannedMacros=recipeMacros(recipe);
   summary.textContent=number(count)+I.t(' porsiyon · yaklaşık ')+Math.round(count*plannedMacros.kcal)+I.t(' kcal toplam · ')+number(count*plannedMacros.protein)+I.t(' g protein toplam');
-  list.replaceChildren();
+  const fragment=document.createDocumentFragment();
   rows.forEach(r=>{
    const li=document.createElement('li');
    const original=amount(r.quantity,r.ingredient.unit);
-   const kitchen=kitchenMeasure(r.id,r.quantity,r.ingredient.unit);
-   const displayAmount=kitchen?kitchen.label+' ('+original+')':original;
-   const strong=document.createElement('strong');strong.textContent=displayAmount;
-   li.append(strong,document.createTextNode(' '+ingName(r.id)));
-   list.append(li);
+   const name=document.createElement('span');name.className='batch-ingredient-name';name.textContent=ingName(r.id);
+   const values=document.createElement('span');values.className='batch-ingredient-values';
+   const exact=document.createElement('strong');exact.className='batch-exact-amount';exact.textContent=original;values.append(exact);
+   // The exact quantity is always visible even if kitchen conversion is unavailable.
+   try{
+    const kitchen=kitchenMeasure(r.id,r.quantity,r.ingredient.unit);
+    if(kitchen){const approx=document.createElement('small');approx.className='batch-kitchen-amount';approx.textContent=kitchen.label;if(kitchen.note)approx.title=kitchen.note;values.append(approx);}
+   }catch(error){console.warn('Kitchen measure unavailable:',r.id,error);}
+   li.append(name,values);fragment.append(li);
   });
+  if(!rows.length){const li=document.createElement('li');li.textContent=I.get()==='en'?'No ingredients available for this batch.':'Bu hazırlık için malzeme bulunamadı.';fragment.append(li)}
+  list.replaceChildren(fragment);
  }
  paint(portions);
  input.addEventListener('change',()=>{

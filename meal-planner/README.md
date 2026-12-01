@@ -112,3 +112,7 @@ Sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC7896743/ ; https://pmc.ncbi.nl
 ## Version 4.0.1
 
 Fixed a batch preparation variable shadowing runtime error that could empty the recipe library during a rerender. Recipe cards are now assembled before replacing the current list; individual batch errors show a local notice. Preserved expanded single-serving details, corrected numeric formatting in English and bumped asset versions. Added `tests/ui-smoke.test.cjs`, a simulated DOM interaction regression covering recipe batches, kitchen measures, language and week changes, shopping, training and energy logs. This is not a real Safari browser test.
+
+## Version 4.0.2
+
+Batch preparation now displays a dedicated total ingredient table before the method. Exact recipe quantities remain visible when kitchen measures are enabled; approximate conversion is supplemental and isolated from the core quantity list. Batch oats and snack steps no longer give misleading fixed single-serving amounts. The header displays the release number. Simulated DOM regression tests cover complete quantity rows for all six recipes and both languages.
