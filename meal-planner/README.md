@@ -120,3 +120,7 @@ Batch preparation now displays a dedicated total ingredient table before the met
 ## Version 4.0.3
 
 Updated the four meal template: larger overnight oats; chicken, rice and cheese burrito with measured olive oil and greens on the side; plain yogurt, apple, almonds and walnuts snack. The catalog drives both nutrition and weekly shopping totals. Existing recipe identifiers and browser selections are retained; estimates for old planned weeks using those same recipes therefore reflect the revised catalog, not a historical recipe snapshot. Actual logged energy, personal goals, prices and stock flags are unchanged. Generic food quantities only; no personal measurements or symptoms are included in the repository. Nutrition values remain label dependent.
+
+## Version 4.0.4
+
+Revised the default four meal recipe portions and replaced casein in overnight oats with whey protein. Whey uses approximate per 100 g values (400 kcal, 80 g protein, 8 g carbohydrate, 6 g fat); use the actual package label if available. It is a separate ingredient ID so casein stock and prices do not silently carry over. Daily and batch nutrition and groceries update from the same catalog. Existing planned weeks refer to the revised recipe IDs; actual logged intake, personal goals, prices and other browser settings are unchanged. This is an editable recipe template, not a prescribed intake ceiling or a measured energy deficit.
