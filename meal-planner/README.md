@@ -116,3 +116,7 @@ Fixed a batch preparation variable shadowing runtime error that could empty the 
 ## Version 4.0.2
 
 Batch preparation now displays a dedicated total ingredient table before the method. Exact recipe quantities remain visible when kitchen measures are enabled; approximate conversion is supplemental and isolated from the core quantity list. Batch oats and snack steps no longer give misleading fixed single-serving amounts. The header displays the release number. Simulated DOM regression tests cover complete quantity rows for all six recipes and both languages.
+
+## Version 4.0.3
+
+Updated the four meal template: larger overnight oats; chicken, rice and cheese burrito with measured olive oil and greens on the side; plain yogurt, apple, almonds and walnuts snack. The catalog drives both nutrition and weekly shopping totals. Existing recipe identifiers and browser selections are retained; estimates for old planned weeks using those same recipes therefore reflect the revised catalog, not a historical recipe snapshot. Actual logged energy, personal goals, prices and stock flags are unchanged. Generic food quantities only; no personal measurements or symptoms are included in the repository. Nutrition values remain label dependent.
