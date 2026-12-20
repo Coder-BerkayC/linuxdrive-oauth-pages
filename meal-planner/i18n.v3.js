@@ -11,10 +11,12 @@ const en={
     "pepper": "Red or green pepper",
     "greens": "Lettuce or arugula",
     "yogurt": "Strained yogurt",
+    "plainyogurt": "Plain whole milk yogurt",
+    "walnut": "Walnut kernels",
     "garlic": "Garlic",
     "lemon": "Lemon",
     "oats": "Rolled oats",
-    "milk": "UHT milk",
+    "milk": "Whole UHT milk",
     "banana": "Banana",
     "casein": "Micellar casein powder",
     "cinnamon": "Cinnamon",
@@ -37,11 +39,11 @@ const en={
       "servingLabel": "1 large burrito",
       "category": "Main meal",
       "steps": [
-        "Dice the chicken and mix it with the spices and a little oil.",
+        "Dice the chicken and mix it with the spices and the measured olive oil; use it throughout cooking.",
         "Cook the rice and cool it quickly in shallow containers.",
         "Sauté the onions and peppers. Cook the chicken in batches to an internal temperature of 74°C (165°F).",
         "Combine the chicken and vegetables, then divide the cooked rice and cheese among the tortillas.",
-        "Pack the yogurt sauce and fresh greens separately. Freeze any rice filled portions you will not eat within a day, on the same day they were prepared."
+        "Pack the fresh greens separately. Freeze any rice filled portions you will not eat within a day, on the same day they were prepared."
       ]
     },
     "oats": {
@@ -49,20 +51,20 @@ const en={
       "servingLabel": "1 jar",
       "category": "Breakfast",
       "steps": [
-        "Put 60 g oats, 250 ml milk, and 15 g casein in a jar.",
+        "Put 90 g oats, 350 ml whole milk, and 25 g casein in a jar.",
         "Add cinnamon and stir well.",
         "Refrigerate for at least 4 hours. Add the banana in the morning.",
         "Keep milk based oats safely chilled at school."
       ]
     },
     "snack": {
-      "name": "Apple and almonds",
+      "name": "Yogurt, apple, almonds and walnuts",
       "servingLabel": "1 snack",
       "category": "Snack",
       "steps": [
         "Wash the apple.",
-        "Portion 30 g almonds into a separate container.",
-        "Pack them in your bag."
+        "Portion 250 g plain whole milk yogurt, 10 almonds (about 12 g) and 20 g walnut kernels.",
+        "Keep the yogurt chilled until snack time."
       ]
     },
     "eggsandwich": {
@@ -119,6 +121,8 @@ const en={
     "pepper": "100 g loose produce increment",
     "greens": "100 g pack",
     "yogurt": "500 g tub",
+    "plainyogurt": "1 kg tub",
+    "walnut": "200 g pack",
     "garlic": "1 bulb (about 50 g)",
     "lemon": "each",
     "oats": "500 g pack",
@@ -338,7 +342,7 @@ const en={
     "Gevşek yerleştirilmiş, doğranmamış yaprak": "Loose, unchopped leaves"
   },
   "batchSafety": {
-    "burrito": "Cook all the rice for the batch in one pot. Cook chicken in several batches if needed, checking for a minimum internal temperature of 74°C (165°F). Cool rice and chicken quickly in shallow containers and freeze servings you will not eat right away on the same day. Pack sauce separately. Thaw safely and reheat thoroughly.",
+    "burrito": "Cook all the rice for the batch in one pot. Cook chicken in several batches if needed, checking for a minimum internal temperature of 74°C (165°F). Cool rice and chicken quickly in shallow containers and freeze servings you will not eat right away on the same day. Pack greens separately. Thaw safely and reheat thoroughly.",
     "oats": "You can portion dry ingredients in advance. Add milk, yogurt or fresh fruit the night before or on the day of eating. Refrigerate dairy meals and do not leave them at room temperature for hours.",
     "eggsandwich": "Portion bread, cheese and vegetables ahead of time. Cook eggs completely. Keep prepared sandwiches chilled rather than leaving them at room temperature for hours.",
     "chickenbowl": "Cook the rice in one pot and cook the chicken in batches if necessary until its internal temperature reaches 74°C (165°F). Cool cooked rice and chicken quickly in shallow containers. Freeze portions you will not eat right away on the same day. Pack yogurt separately and keep the food cold.",
