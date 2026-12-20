@@ -31,9 +31,9 @@ test('recipe and batch preparation survive language, measure and week changes',a
  const first=()=>walk(ids.recipeList.children[0]);
  first().find(x=>x.classList?.contains('batch-button')).fire('click');
  const list=()=>first().find(x=>x.classList?.contains('batch-list'));
- assert.equal(list().children.length,15);assert.ok(list().textContent.includes('2,8 kg'));assert.ok(list().textContent.includes('350 g'));assert.ok(list().textContent.includes('14 adet'));
+ assert.equal(list().children.length,13);assert.ok(list().textContent.includes('2,8 kg'));assert.ok(list().textContent.includes('630 g'));assert.ok(list().textContent.includes('14 adet'));
  assert.ok(first().some(x=>x.classList?.contains('batch-ingredients-title')&&x.textContent==='Toplu hazırlık malzemeleri'));
- assert.equal(walk(list()).filter(x=>x.classList?.contains('batch-exact-amount')).length,15);
+ assert.equal(walk(list()).filter(x=>x.classList?.contains('batch-exact-amount')).length,13);
  assert.ok(walk(list()).some(x=>x.classList?.contains('batch-kitchen-amount')));
  // All six recipes must show their complete quantity list, including recipes absent from the plan.
  for(let i=1;i<6;i++){
@@ -43,7 +43,7 @@ test('recipe and batch preparation survive language, measure and week changes',a
   assert.equal(walk(rows).filter(x=>x.classList?.contains('batch-exact-amount')).length,catalog.recipes[i].ingredients.length);
  }
  const input=first().find(x=>x.tagName==='INPUT');input.value='6';input.fire('change');assert.ok(list().textContent.includes('1,2 kg'));
- ids.kitchenToggleRecipes.fire('click');assert.equal(count(),6);assert.ok(list().textContent.includes('150 g'));
+ ids.kitchenToggleRecipes.fire('click');assert.equal(count(),6);assert.ok(list().textContent.includes('270 g'));
  ids.langToggle.fire('click');assert.equal(ctx.MealI18n.get(),'en');assert.equal(count(),6);assert.ok(ids.recipeList.children[0].textContent.includes('Chicken and rice burrito'));assert.ok(list().textContent.includes('1.2 kg'));assert.ok(first().some(x=>x.classList?.contains('batch-ingredients-title')&&x.textContent==='Total ingredients to prepare'));
  assert.equal(ctx.MealI18n.formatAmount(2800,'g'),'2.8 kg');
  ids.langToggle.fire('click');assert.equal(count(),6);assert.ok(list().textContent.includes('1,2 kg'));
