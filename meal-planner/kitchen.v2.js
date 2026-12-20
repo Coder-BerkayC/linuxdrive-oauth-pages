@@ -22,7 +22,7 @@ const volume=(ml,kind,options={})=>{
 };
 // Level spoon weights vary by ingredient, brand, cut, packing and humidity.
 const perSpoon={
- oats:5, rice:12, cheese:7, yogurt:20,
+ oats:5, rice:12, cheese:7, yogurt:20, plainyogurt:20,
  cumin:5, paprika:7, blackpepper:6,
  chili:5, cinnamon:7, salt:18,
 };
@@ -50,8 +50,8 @@ function format(id,quantity,unit){
  if(Object.hasOwn(perSpoon,id)){
    const spoonWeight=perSpoon[id];
    const ml=n*15/spoonWeight;
-   const text=volume(ml,id==='yogurt'?'liquid':'dry',{preferSpoons:id==='oats'&&n<=80});
-   return {label:'yaklaşık '+text,note:id==='cheese'?'Rendelenmiş peynir için':id==='rice'?'Çiğ pirinç için':id==='yogurt'?'Kıvamına göre değişir':'Silme kaşık varsayımı'};
+   const text=volume(ml,(id==='yogurt'||id==='plainyogurt')?'liquid':'dry',{preferSpoons:id==='oats'&&n<=80});
+   return {label:'yaklaşık '+text,note:id==='cheese'?'Rendelenmiş peynir için':id==='rice'?'Çiğ pirinç için':(id==='yogurt'||id==='plainyogurt')?'Kıvamına göre değişir':'Silme kaşık varsayımı'};
  }
  return null;
 }
