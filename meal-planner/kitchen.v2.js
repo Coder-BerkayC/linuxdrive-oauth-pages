@@ -34,7 +34,7 @@ function format(id,quantity,unit){
  }
  if(unit!=='g')return null;
  if(id==='chicken')return null; // Protein portions need weighing; cup estimates are unreliable.
- if(id==='casein'){
+ if(id==='casein'||id==='whey'){
    return {label:'yaklaşık '+quarter(n/30)+' ürün ölçeği',note:'30 g ölçek varsayımı; ürün etiketini kontrol et'};
  }
  if(id==='almond'){
