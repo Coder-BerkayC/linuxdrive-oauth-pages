@@ -412,6 +412,20 @@
         13.7,
         65.2
       ]
+    },
+    {
+      "id": "whey",
+      "name": "Whey protein tozu",
+      "unit": "g",
+      "packageSize": 1000,
+      "packageLabel": "1 kg paket (ürün boyuna göre değişir)",
+      "group": "protein",
+      "macros": [
+        400,
+        80,
+        8,
+        6
+      ]
     }
   ],
   "recipes": [
@@ -431,11 +445,11 @@
         ],
         [
           "rice",
-          45
+          25
         ],
         [
           "cheese",
-          20
+          15
         ],
         [
           "onion",
@@ -490,14 +504,14 @@
       "ingredients": [
         [
           "oats",
-          90
+          60
         ],
         [
           "milk",
-          350
+          300
         ],
         [
-          "casein",
+          "whey",
           25
         ],
         [
@@ -510,7 +524,7 @@
         ]
       ],
       "steps": [
-        "Kavanoza 90 g yulaf, 350 ml tam yağlı süt ve 25 g kazeini koy.",
+        "Kavanoza 60 g yulaf, 300 ml tam yağlı süt ve 25 g whey protein tozu koy.",
         "Tarçın ekle ve iyice karıştır.",
         "Buzdolabında en az 4 saat beklet. Muzu sabah ekle.",
         "Sütlü yulafı okulda güvenli soğuklukta tut."
