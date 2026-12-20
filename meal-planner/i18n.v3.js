@@ -19,6 +19,7 @@ const en={
     "milk": "Whole UHT milk",
     "banana": "Banana",
     "casein": "Micellar casein powder",
+    "whey": "Whey protein powder",
     "cinnamon": "Cinnamon",
     "apple": "Apple",
     "almond": "Almonds",
@@ -51,7 +52,7 @@ const en={
       "servingLabel": "1 jar",
       "category": "Breakfast",
       "steps": [
-        "Put 90 g oats, 350 ml whole milk, and 25 g casein in a jar.",
+        "Put 60 g oats, 300 ml whole milk, and 25 g whey protein powder in a jar.",
         "Add cinnamon and stir well.",
         "Refrigerate for at least 4 hours. Add the banana in the morning.",
         "Keep milk based oats safely chilled at school."
@@ -129,6 +130,7 @@ const en={
     "milk": "1 L carton",
     "banana": "each",
     "casein": "700 g tub (existing stock)",
+    "whey": "1 kg pack (product size may vary)",
     "cinnamon": "40 g pack",
     "apple": "each",
     "almond": "200 g pack",
