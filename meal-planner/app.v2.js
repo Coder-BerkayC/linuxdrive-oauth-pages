@@ -222,7 +222,7 @@ function renderShopping(){
 function batchSafetyText(recipe, portions){
  if(I.get()==='en')return I.english.batchSafety[recipe.id]||I.english.batchSafety.snack;
  if(recipe.id==='burrito'||recipe.id==='chickenbowl'){
-  return 'Pirinci tek tencerede ihtiyacın kadar pişir, tavuğu ekipman kapasitesine göre birkaç partide pişir. Tavuk 74°C iç sıcaklığa ulaşmalı. Pilav ve tavuğu sığ kaplarda hızla soğut; hemen tüketilmeyecek porsiyonları aynı gün dondur. Sosu ayrı tut. Dondurulmuş porsiyonu güvenli şekilde çözdür ve iyice ısıt.';
+  return 'Pirinci tek tencerede ihtiyacın kadar pişir, tavuğu ekipman kapasitesine göre birkaç partide pişir. Tavuk 74°C iç sıcaklığa ulaşmalı. Pilav ve tavuğu sığ kaplarda hızla soğut; hemen tüketilmeyecek porsiyonları aynı gün dondur. Yeşilliği ayrı tut. Dondurulmuş porsiyonu güvenli şekilde çözdür ve iyice ısıt.';
  }
  if(recipe.id==='oats'||recipe.id==='yogurtbowl'){
   return 'Kuru malzemeleri topluca porsiyonlayabilirsin. Süt, yoğurt ve taze meyveyi tüketimden önceki akşam veya aynı gün ekle. Sütlü öğünleri günlerce dışarıda bekletme, soğuk tut.';
@@ -256,7 +256,7 @@ function createBatchPanel(recipe,panel){
  const list=document.createElement('ul');list.className='batch-list batch-amounts';list.setAttribute('aria-label',ingredientTitle.textContent);panel.append(list);
  const prepTitle=document.createElement('h3');prepTitle.textContent=I.t('Toplu hazırlık akışı');panel.append(prepTitle);
  const steps=document.createElement('ol');steps.className='batch-steps';
- const batchSteps=recipe.id==='oats'?(I.get()==='en'?['Portion the oats, casein and cinnamon using the total quantities above.','Add milk to each serving and stir. Refrigerate for at least 4 hours.','Add the banana on the day of eating; keep chilled.']:['Yulaf, kazein ve tarçını yukarıdaki toplam miktarlara göre porsiyonla.','Her porsiyona süt ekleyip karıştır. En az 4 saat buzdolabında beklet.','Muzu tüketim günü ekle; soğuk tut.']):recipe.id==='snack'?(I.get()==='en'?['Wash the apples.','Divide the total almonds into the selected number of servings.']:['Elmaları yıka.','Toplam bademi seçilen porsiyon sayısına böl.']):recipeSteps(recipe);
+ const batchSteps=recipe.id==='oats'?(I.get()==='en'?['Portion the oats, casein and cinnamon using the total quantities above.','Add milk to each serving and stir. Refrigerate for at least 4 hours.','Add the banana on the day of eating; keep chilled.']:['Yulaf, kazein ve tarçını yukarıdaki toplam miktarlara göre porsiyonla.','Her porsiyona süt ekleyip karıştır. En az 4 saat buzdolabında beklet.','Muzu tüketim günü ekle; soğuk tut.']):recipe.id==='snack'?(I.get()==='en'?['Wash the apples.','Portion the almonds and walnuts using the total quantities above.','Portion the yogurt and keep it refrigerated.']:['Elmaları yıka.','Badem ve cevizi yukarıdaki toplam miktarlara göre porsiyonla.','Yoğurdu porsiyonla ve soğuk tut.']):recipeSteps(recipe);
  batchSteps.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li)});
  panel.append(steps);
  const safety=document.createElement('p');safety.className='batch-safety';safety.textContent=batchSafetyText(recipe,portions);panel.append(safety);
