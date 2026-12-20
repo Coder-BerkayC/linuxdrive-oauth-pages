@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-21",
+  "updated": "2026-12-20",
   "note": "Yaklaşık besin değerleri. Ambalaj etiketi ve kullanılan miktarlar ölçülerek doğrulanmalıdır. Tavuk çiğ, pirinç kuru, süt ml olarak ölçülür.",
   "ingredients": [
     {
@@ -161,7 +161,7 @@
     },
     {
       "id": "milk",
-      "name": "UHT süt",
+      "name": "Tam yağlı UHT süt",
       "unit": "ml",
       "packageSize": 1000,
       "packageLabel": "1 L kutu",
@@ -384,6 +384,34 @@
         3.6,
         0.1
       ]
+    },
+    {
+      "id": "plainyogurt",
+      "name": "Tam yağlı sade yoğurt",
+      "unit": "g",
+      "packageSize": 1000,
+      "packageLabel": "1 kg kase",
+      "group": "sut",
+      "macros": [
+        65,
+        3.8,
+        4.7,
+        3.5
+      ]
+    },
+    {
+      "id": "walnut",
+      "name": "Ceviz içi",
+      "unit": "g",
+      "packageSize": 200,
+      "packageLabel": "200 g paket",
+      "group": "protein",
+      "macros": [
+        654,
+        15.2,
+        13.7,
+        65.2
+      ]
     }
   ],
   "recipes": [
@@ -403,39 +431,31 @@
         ],
         [
           "rice",
-          25
+          45
         ],
         [
           "cheese",
-          15
-        ],
-        [
-          "onion",
           20
         ],
         [
+          "onion",
+          30
+        ],
+        [
           "pepper",
-          50
+          80
         ],
         [
           "greens",
-          15
-        ],
-        [
-          "yogurt",
-          30
+          50
         ],
         [
           "garlic",
           2
         ],
         [
-          "lemon",
-          0.1
-        ],
-        [
           "oliveoil",
-          4
+          10
         ],
         [
           "cumin",
@@ -455,11 +475,11 @@
         ]
       ],
       "steps": [
-        "Tavuğu küp doğra, baharat ve az yağla karıştır.",
-        "Pirinci pilav yapıp geniş sığ kaplarda hızla soğut.",
+        "Tavuğu küp doğra, baharat ve tarifteki zeytinyağıyla karıştır; bu yağı pişirme boyunca kullan.",
+        "Pirinci pişirip geniş sığ kaplarda hızla soğut.",
         "Soğan ve biberi sotele. Tavuğu partiler halinde pişir. En kalın parça 74°C olmalı.",
-        "Tavuğu ve sebzeyi birleştir, pişmiş pirinç ve peynirle dürüme paylaştır.",
-        "Süzme yoğurtlu sosu ve taze yeşilliği ayrı taşı. Bir gün içinde yenmeyecek pirinçli porsiyonları aynı gün dondur."
+        "Tavuğu ve sebzeyi birleştir, pişmiş pirinç ve peynirle dürümlere eşit paylaştır.",
+        "Yeşilliği yanında ayrı taşı. Bir gün içinde yenmeyecek pirinçli porsiyonları aynı gün dondur."
       ]
     },
     {
@@ -470,15 +490,15 @@
       "ingredients": [
         [
           "oats",
-          60
+          90
         ],
         [
           "milk",
-          250
+          350
         ],
         [
           "casein",
-          15
+          25
         ],
         [
           "banana",
@@ -490,7 +510,7 @@
         ]
       ],
       "steps": [
-        "Kavanoza 60 g yulaf, 250 ml süt ve 15 g kazeini koy.",
+        "Kavanoza 90 g yulaf, 350 ml tam yağlı süt ve 25 g kazeini koy.",
         "Tarçın ekle ve iyice karıştır.",
         "Buzdolabında en az 4 saat beklet. Muzu sabah ekle.",
         "Sütlü yulafı okulda güvenli soğuklukta tut."
@@ -498,23 +518,31 @@
     },
     {
       "id": "snack",
-      "name": "Elma ve badem",
+      "name": "Yoğurt, elma, badem ve ceviz",
       "category": "Ara öğün",
       "servingLabel": "1 ara öğün",
       "ingredients": [
+        [
+          "plainyogurt",
+          250
+        ],
         [
           "apple",
           1
         ],
         [
           "almond",
-          30
+          12
+        ],
+        [
+          "walnut",
+          20
         ]
       ],
       "steps": [
         "Elmayı yıka.",
-        "30 g bademi ayrı bir kapta porsiyonla.",
-        "Doğrudan çantana koy."
+        "250 g tam yağlı sade yoğurt, 10 adet badem (yaklaşık 12 g) ve 20 g ceviz içini porsiyonla.",
+        "Yoğurdu soğuk tut ve ara öğünde tüket."
       ]
     },
     {
