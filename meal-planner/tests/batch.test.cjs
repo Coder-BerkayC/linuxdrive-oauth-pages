@@ -41,5 +41,5 @@ test('other recipes have independent batch quantities',()=>{
  const days=E.defaultDays();
  const oats=E.batchIngredients(index.recipes.oats,E.plannedPortions(days,'oats'),index);
  assert.equal(oats.find(x=>x.id==='oats').quantity,420);
- assert.equal(oats.find(x=>x.id==='milk').quantity,2100);
+ assert.equal(oats.find(x=>x.id==='proteinmilk').quantity,2100);
 });

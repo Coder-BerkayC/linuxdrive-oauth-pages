@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated": "2026-12-20",
-  "note": "Yaklaşık besin değerleri. Ambalaj etiketi ve kullanılan miktarlar ölçülerek doğrulanmalıdır. Tavuk çiğ, pirinç kuru, süt ml olarak ölçülür.",
+  "updated": "2026-12-21",
+  "note": "Yaklaşık besin değerleri. Ambalaj etiketi önceliklidir. Tavuk çiğ, pirinç kuru, süt ml olarak hesaplanır. Mutfak ölçüleri ve paket payları yaklaşık olup makroları değiştirmez.",
   "ingredients": [
     {
       "id": "chicken",
@@ -426,6 +426,48 @@
         8,
         6
       ]
+    },
+    {
+      "id": "cecil",
+      "name": "Çeçil peyniri (örnek: Migros 250 g)",
+      "unit": "g",
+      "packageSize": 250,
+      "packageLabel": "250 g paket",
+      "group": "sut",
+      "macros": [
+        321,
+        25.6,
+        0,
+        24.3
+      ]
+    },
+    {
+      "id": "proteinmilk",
+      "name": "SEK proteinli süt (%0,2 yağ, 52 g protein/L)",
+      "unit": "ml",
+      "packageSize": 1000,
+      "packageLabel": "1 L kutu",
+      "group": "sut",
+      "macros": [
+        44,
+        5.2,
+        4.9,
+        0.2
+      ]
+    },
+    {
+      "id": "hazelnut",
+      "name": "Fındık içi (çiğ)",
+      "unit": "g",
+      "packageSize": 200,
+      "packageLabel": "200 g paket",
+      "group": "protein",
+      "macros": [
+        628,
+        14.95,
+        16.7,
+        60.75
+      ]
     }
   ],
   "recipes": [
@@ -448,7 +490,7 @@
           25
         ],
         [
-          "cheese",
+          "cecil",
           15
         ],
         [
@@ -458,10 +500,6 @@
         [
           "pepper",
           80
-        ],
-        [
-          "greens",
-          50
         ],
         [
           "garlic",
@@ -489,11 +527,11 @@
         ]
       ],
       "steps": [
-        "Tavuğu küp doğra, baharat ve tarifteki zeytinyağıyla karıştır; bu yağı pişirme boyunca kullan.",
-        "Pirinci pişirip geniş sığ kaplarda hızla soğut.",
-        "Soğan ve biberi sotele. Tavuğu partiler halinde pişir. En kalın parça 74°C olmalı.",
-        "Tavuğu ve sebzeyi birleştir, pişmiş pirinç ve peynirle dürümlere eşit paylaştır.",
-        "Yeşilliği yanında ayrı taşı. Bir gün içinde yenmeyecek pirinçli porsiyonları aynı gün dondur."
+        "Tavuğu doğra. Tartı yoksa kapalı 1 kg paketi beş eşit porsiyon olarak kullan; toplu hazırlıkta piştikten sonra eşit paylaştır. Çiğ tavuğu yıkama.",
+        "Pirinci, yukarıdaki kuru pirinç miktarına göre pişir; sığ kaplarda hızla soğut.",
+        "Soğan ve kapyayı sotele; tarifteki toplam zeytinyağı ve baharatları kullan, tavuğu partiler halinde içi 74°C olana kadar pişir.",
+        "Tavuk, sebze, pilav ve çeçili hazırlanan lavaşlara eşit paylaştır.",
+        "Bir gün içinde yenmeyecek pirinçli burritoları aynı gün dondur. Soğuk zinciri koru, güvenli şekilde çözdür ve iyice ısıt."
       ]
     },
     {
@@ -507,7 +545,7 @@
           60
         ],
         [
-          "milk",
+          "proteinmilk",
           300
         ],
         [
@@ -524,21 +562,21 @@
         ]
       ],
       "steps": [
-        "Kavanoza 60 g yulaf, 300 ml tam yağlı süt ve 25 g whey protein tozu koy.",
-        "Tarçın ekle ve iyice karıştır.",
+        "Kavanoza yulafı, proteinli sütü ve whey protein tozunu yukarıdaki mutfak ölçülerine göre ekle.",
+        "Tarçın ekle ve iyice karıştır. Whey ölçeğinin gerçek gramını ambalajdan kontrol et.",
         "Buzdolabında en az 4 saat beklet. Muzu sabah ekle.",
         "Sütlü yulafı okulda güvenli soğuklukta tut."
       ]
     },
     {
       "id": "snack",
-      "name": "Yoğurt, elma, badem ve ceviz",
+      "name": "Süzme yoğurt, elma, badem ve fındık",
       "category": "Ara öğün",
       "servingLabel": "1 ara öğün",
       "ingredients": [
         [
-          "plainyogurt",
-          250
+          "yogurt",
+          200
         ],
         [
           "apple",
@@ -549,13 +587,13 @@
           12
         ],
         [
-          "walnut",
+          "hazelnut",
           20
         ]
       ],
       "steps": [
         "Elmayı yıka.",
-        "250 g tam yağlı sade yoğurt, 10 adet badem (yaklaşık 12 g) ve 20 g ceviz içini porsiyonla.",
+        "Süzme yoğurdu, 10 bademi ve yaklaşık 20 g fındığı yukarıdaki mutfak ölçülerine göre porsiyonla.",
         "Yoğurdu soğuk tut ve ara öğünde tüket."
       ]
     },
@@ -687,7 +725,7 @@
     }
   ],
   "cautions": [
-    "Malzeme kalori ve makroları yaklaşık değerlerdir. Paket etiketleri önceliklidir.",
+    "Malzeme kalori ve makroları yaklaşık değerlerdir. Paket etiketleri önceliklidir. Mutfak ölçüsü ve paket payı tahminleri besin hesabını değiştirmez.",
     "Tavuk 74°C iç sıcaklığa ulaşmalı. Pirinç hızlı soğutulup bir gün içinde kullanılmıyorsa dondurulmalı.",
     "Buzdolabı olmayan okulda tavuklu, pilavlı veya sütlü öğünleri gün boyu oda sıcaklığında bırakma. Güvenli soğuk zincir şarttır."
   ]

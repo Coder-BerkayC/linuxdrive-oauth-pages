@@ -32,7 +32,10 @@ const en={
     "egg": "Eggs",
     "bread": "Whole grain bread",
     "tomato": "Tomato",
-    "cucumber": "Cucumber"
+    "cucumber": "Cucumber",
+    "cecil": "Çeçil string cheese (example: Migros 250 g)",
+    "proteinmilk": "SEK high protein milk (0.2% fat, 52 g protein/L)",
+    "hazelnut": "Raw hazelnuts"
   },
   "recipes": {
     "burrito": {
@@ -40,11 +43,11 @@ const en={
       "servingLabel": "1 large burrito",
       "category": "Main meal",
       "steps": [
-        "Dice the chicken and mix it with the spices and the measured olive oil; use it throughout cooking.",
-        "Cook the rice and cool it quickly in shallow containers.",
-        "Sauté the onions and peppers. Cook the chicken in batches to an internal temperature of 74°C (165°F).",
-        "Combine the chicken and vegetables, then divide the cooked rice and cheese among the tortillas.",
-        "Pack the fresh greens separately. Freeze any rice filled portions you will not eat within a day, on the same day they were prepared."
+        "Dice the chicken. Without a scale, split a sealed 1 kg pack into five equal portions; for batch prep, divide the cooked filling into equal portions. Do not wash raw chicken.",
+        "Cook the dry rice in the quantity above and cool quickly in shallow containers.",
+        "Sauté onion and pepper. Use the measured olive oil and spices; cook chicken in batches to an internal temperature of 74°C (165°F).",
+        "Divide the chicken, vegetables, cooked rice and string cheese evenly among the tortillas.",
+        "Freeze any rice filled burritos not eaten within a day on the same day. Keep chilled, thaw safely and reheat thoroughly."
       ]
     },
     "oats": {
@@ -52,20 +55,20 @@ const en={
       "servingLabel": "1 jar",
       "category": "Breakfast",
       "steps": [
-        "Put 60 g oats, 300 ml whole milk, and 25 g whey protein powder in a jar.",
-        "Add cinnamon and stir well.",
-        "Refrigerate for at least 4 hours. Add the banana in the morning.",
+        "Add oats, high protein milk and whey protein powder to the jar using the household measures above.",
+        "Add cinnamon and stir well. Check the actual scoop weight on the whey label.",
+        "Refrigerate at least 4 hours. Add the banana in the morning.",
         "Keep milk based oats safely chilled at school."
       ]
     },
     "snack": {
-      "name": "Yogurt, apple, almonds and walnuts",
+      "name": "Strained yogurt, apple, almonds and hazelnuts",
       "servingLabel": "1 snack",
       "category": "Snack",
       "steps": [
         "Wash the apple.",
-        "Portion 250 g plain whole milk yogurt, 10 almonds (about 12 g) and 20 g walnut kernels.",
-        "Keep the yogurt chilled until snack time."
+        "Portion strained yogurt, 10 almonds and about 20 g hazelnuts using the household measures above.",
+        "Keep yogurt chilled until snack time."
       ]
     },
     "eggsandwich": {
@@ -143,7 +146,10 @@ const en={
     "egg": "carton of 10",
     "bread": "500 g pack",
     "tomato": "100 g loose produce increment",
-    "cucumber": "100 g loose produce increment"
+    "cucumber": "100 g loose produce increment",
+    "cecil": "250 g pack",
+    "proteinmilk": "1 L carton",
+    "hazelnut": "200 g pack"
   },
   "weekdays": [
     "Mon",
@@ -210,7 +216,6 @@ const en={
     "Tavuklu, pilavlı ve sütlü yemekleri oda sıcaklığında gün boyu bekletme. Okulda buzdolabı yoksa 4°C altında tutabildiğin doğrulanmış bir taşıma düzeni gerekiyor. Mikrodalga güvenli olmayan saklamayı telafi etmez.": "Do not leave chicken, rice, or dairy meals at room temperature all day. If there is no refrigerator at school, use a verified method to keep food below 4°C (40°F). Reheating cannot undo unsafe storage.",
     "Tarif kitaplığı": "Recipe library",
     "Tarif seçip porsiyonunu ayarlayabilirsin. Her tarifteki Toplu hazırla düğmesi, seçili haftanın toplam porsiyonuna göre tek seferlik malzeme miktarlarını hesaplar.": "Choose recipes and portions. Each recipe has a Batch prep button that calculates ingredients for all servings planned this week.",
-    "1 çay kaşığı 5 ml, 1 tatlı kaşığı 10 ml, 1 yemek kaşığı 15 ml, 1 su bardağı 200 ml kabul edilir. Karşılıklar yaklaşık değerlerdir. Çiğ tavuk gibi hassas porsiyonları tartıyla ölç.": "We use 5 ml per teaspoon, 10 ml per dessert spoon, 15 ml per tablespoon, and 200 ml per water glass. Estimates vary. Weigh ingredients such as raw chicken.",
     "Kişisel hedeflerin": "Your goals",
     "Buraya girdiğin sayılar yalnızca bu Safari tarayıcısında saklanır. GitHub'a gönderilmez.": "Values entered here stay in this Safari browser and are not sent to GitHub.",
     "Günlük kalori hedefi (kcal)": "Daily calorie target (kcal)",
@@ -247,7 +252,8 @@ const en={
     "1,7 g/kg": "1.7 g/kg",
     "1,8 g/kg": "1.8 g/kg",
     "1,9 g/kg": "1.9 g/kg",
-    "2,0 g/kg": "2.0 g/kg"
+    "2,0 g/kg": "2.0 g/kg",
+    "1 çay kaşığı 5 ml, 1 tatlı kaşığı 10 ml, 1 yemek kaşığı 15 ml, 1 su bardağı 200 ml. Tartı yoksa paket üzerindeki net miktarı eşit paylara ayır; bardak, kaşık ve adet ölçüleri yaklaşıktır.": "1 teaspoon = 5 ml, 1 dessert spoon = 10 ml, 1 tablespoon = 15 ml, 1 water glass = 200 ml. Without a scale, divide labeled pack weights into equal portions; cups, spoons and counts are estimates."
   },
   "dynamic": {
     "Kapalı": "Off",
@@ -341,10 +347,34 @@ const en={
     "Biberin türüne ve büyüklüğüne göre değişir": "Depends on pepper type and size",
     "Boyuta göre değişir": "Size varies",
     "Dilimin gramajını kontrol et": "Check slice weight",
-    "Gevşek yerleştirilmiş, doğranmamış yaprak": "Loose, unchopped leaves"
+    "Gevşek yerleştirilmiş, doğranmamış yaprak": "Loose, unchopped leaves",
+    "1 kg paketin beşte biri": "one fifth of a 1 kg pack",
+    "250 g paketi 16 eşit parçaya ayır, 1 parça": "one of 16 equal pieces of a 250 g pack",
+    "500 g kasenin beşte ikisi": "two fifths of a 500 g tub",
+    "paket payı": "pack share",
+    "1 kg paket": "1 kg pack",
+    "250 g paket": "250 g pack",
+    "500 g kase": "500 g tub",
+    "adet": "pcs",
+    "büyük lavaş": "large tortilla",
+    "orta boy muz": "medium banana",
+    "orta boy elma": "medium apple",
+    "orta boy yumurta": "medium egg",
+    "orta boy limon": "medium lemon",
+    "fındık içi": "hazelnuts",
+    "yarım ceviz içi": "walnut halves",
+    "Ceviz büyüklüğüne göre değişir": "Walnut size varies",
+    "30 g ölçeğin 5/6’sı veya 33 g ölçeğin 3/4’ü": "5/6 of a 30 g scoop or 3/4 of a 33 g scoop",
+    "Ürün etiketindeki ölçeği kontrol et": "Check the scoop weight on the label",
+    "Fındık büyüklüğüne göre değişir": "Nut size varies",
+    "Paketin net miktarına göre eşit paylaştır": "Divide evenly using the pack's net weight",
+    "Paket boyu değişirse oranı yeniden hesapla": "Recalculate the share if the pack size differs",
+    "Sayı zaten tarifteki adet miktarıdır": "The recipe is already measured in pieces",
+    "30 g ölçek varsayımı; BigJoy için 33 veya 35 g olabilir, etiketi kontrol et": "Assumes a 30 g scoop; BigJoy may use 33 or 35 g, check the label",
+    "Kıvamına ve paket etiketine göre değişir": "Depends on consistency and package label"
   },
   "batchSafety": {
-    "burrito": "Cook all the rice for the batch in one pot. Cook chicken in several batches if needed, checking for a minimum internal temperature of 74°C (165°F). Cool rice and chicken quickly in shallow containers and freeze servings you will not eat right away on the same day. Pack greens separately. Thaw safely and reheat thoroughly.",
+    "burrito": "Cook all the rice for the batch in one pot. Cook chicken in several batches if needed, checking for a minimum internal temperature of 74°C (165°F). Cool rice and chicken quickly in shallow containers and freeze servings you will not eat right away on the same day. Thaw safely and reheat thoroughly.",
     "oats": "You can portion dry ingredients in advance. Add milk, yogurt or fresh fruit the night before or on the day of eating. Refrigerate dairy meals and do not leave them at room temperature for hours.",
     "eggsandwich": "Portion bread, cheese and vegetables ahead of time. Cook eggs completely. Keep prepared sandwiches chilled rather than leaving them at room temperature for hours.",
     "chickenbowl": "Cook the rice in one pot and cook the chicken in batches if necessary until its internal temperature reaches 74°C (165°F). Cool cooked rice and chicken quickly in shallow containers. Freeze portions you will not eat right away on the same day. Pack yogurt separately and keep the food cold.",

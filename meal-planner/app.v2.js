@@ -20,7 +20,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let catalog=null,idx=null,offset=0,dayIndex=0,tab='plan',filter='all',search='',week=null,activeWeekKey=null;
 let profile=read(PRE+'profile',{calories:0,referenceKg:0,proteinPerKg:1.6,proteinManual:0});
 let stocks=read(PRE+'stocks',{}),prices=read(PRE+'prices',{});
-let showKitchen=!!read(PRE+'kitchenMeasures',false);
+let showKitchen=!!read(PRE+'kitchenMeasures:v2',true);
 let lastStatus='Yükleniyor';
 function syncLanguageButton(){
  const btn=$('langToggle');if(!btn)return;
@@ -57,7 +57,7 @@ function syncKitchenButtons(){
 }
 function toggleKitchenMeasures(){
   showKitchen=!showKitchen;
-  write(PRE+'kitchenMeasures',showKitchen);
+  write(PRE+'kitchenMeasures:v2',showKitchen);
   syncKitchenButtons();renderShopping();renderRecipes();
 }
 const monday=()=>E.addDays(E.startOfWeek(),offset*7);
@@ -222,7 +222,7 @@ function renderShopping(){
 function batchSafetyText(recipe, portions){
  if(I.get()==='en')return I.english.batchSafety[recipe.id]||I.english.batchSafety.snack;
  if(recipe.id==='burrito'||recipe.id==='chickenbowl'){
-  return 'Pirinci tek tencerede ihtiyacın kadar pişir, tavuğu ekipman kapasitesine göre birkaç partide pişir. Tavuk 74°C iç sıcaklığa ulaşmalı. Pilav ve tavuğu sığ kaplarda hızla soğut; hemen tüketilmeyecek porsiyonları aynı gün dondur. Yeşilliği ayrı tut. Dondurulmuş porsiyonu güvenli şekilde çözdür ve iyice ısıt.';
+  return 'Pirinci tek tencerede ihtiyacın kadar pişir, tavuğu ekipman kapasitesine göre birkaç partide pişir. Tavuk 74°C iç sıcaklığa ulaşmalı. Pilav ve tavuğu sığ kaplarda hızla soğut; hemen tüketilmeyecek porsiyonları aynı gün dondur. Dondurulmuş porsiyonu güvenli şekilde çözdür ve iyice ısıt.';
  }
  if(recipe.id==='oats'||recipe.id==='yogurtbowl'){
   return 'Kuru malzemeleri topluca porsiyonlayabilirsin. Süt, yoğurt ve taze meyveyi tüketimden önceki akşam veya aynı gün ekle. Sütlü öğünleri günlerce dışarıda bekletme, soğuk tut.';
@@ -256,7 +256,7 @@ function createBatchPanel(recipe,panel){
  const list=document.createElement('ul');list.className='batch-list batch-amounts';list.setAttribute('aria-label',ingredientTitle.textContent);panel.append(list);
  const prepTitle=document.createElement('h3');prepTitle.textContent=I.t('Toplu hazırlık akışı');panel.append(prepTitle);
  const steps=document.createElement('ol');steps.className='batch-steps';
- const batchSteps=recipe.id==='oats'?(I.get()==='en'?['Portion the oats, whey protein and cinnamon using the total quantities above.','Add milk to each serving and stir. Refrigerate for at least 4 hours.','Add the banana on the day of eating; keep chilled.']:['Yulaf, whey protein tozu ve tarçını yukarıdaki toplam miktarlara göre porsiyonla.','Her porsiyona süt ekleyip karıştır. En az 4 saat buzdolabında beklet.','Muzu tüketim günü ekle; soğuk tut.']):recipe.id==='snack'?(I.get()==='en'?['Wash the apples.','Portion the almonds and walnuts using the total quantities above.','Portion the yogurt and keep it refrigerated.']:['Elmaları yıka.','Badem ve cevizi yukarıdaki toplam miktarlara göre porsiyonla.','Yoğurdu porsiyonla ve soğuk tut.']):recipeSteps(recipe);
+ const batchSteps=recipe.id==='oats'?(I.get()==='en'?['Portion the oats, whey protein and cinnamon using the total quantities above.','Add milk to each serving and stir. Refrigerate for at least 4 hours.','Add the banana on the day of eating; keep chilled.']:['Yulaf, whey protein tozu ve tarçını yukarıdaki toplam miktarlara göre porsiyonla.','Her porsiyona süt ekleyip karıştır. En az 4 saat buzdolabında beklet.','Muzu tüketim günü ekle; soğuk tut.']):recipe.id==='snack'?(I.get()==='en'?['Wash the apples.','Portion the almonds and hazelnuts using the total quantities above.','Portion the yogurt and keep it refrigerated.']:['Elmaları yıka.','Badem ve fındığı yukarıdaki toplam miktarlara göre porsiyonla.','Yoğurdu porsiyonla ve soğuk tut.']):recipeSteps(recipe);
  batchSteps.forEach(step=>{const li=document.createElement('li');li.textContent=step;steps.append(li)});
  panel.append(steps);
  const safety=document.createElement('p');safety.className='batch-safety';safety.textContent=batchSafetyText(recipe,portions);panel.append(safety);
@@ -428,7 +428,7 @@ function bind(){
  });
  $('copyShopping').onclick=()=>{
   const goods=shopping().filter(g=>!stocks[g.id]&&!week.purchased[g.id]);const lines=[I.t('Alışveriş listesi · ')+$('weekLabel').textContent];
-  for(const group of catalog.groups){const items=goods.filter(g=>g.ingredient.group===group.id);if(items.length){lines.push('',I.group(group));items.forEach(g=>lines.push('☐ '+ingName(g.id)+' · '+pack(g)))}}
+  for(const group of catalog.groups){const items=goods.filter(g=>g.ingredient.group===group.id);if(items.length){lines.push('',I.group(group));items.forEach(g=>{const m=kitchenMeasure(g.id,g.quantity,g.ingredient.unit);lines.push('☐ '+ingName(g.id)+' · '+pack(g)+' · '+I.t('Gereken: ')+amount(g.quantity,g.ingredient.unit)+(m?' ('+m.label+')':''))})}}
   copyText(lines.join('\n'),$('copyShopping'));
  };
  $('resetPurchased').onclick=()=>{if(confirm(I.t('Sadece bu haftanın satın alındı işaretleri temizlensin mi?')) ){week.purchased={};saveWeek(false);render()}};

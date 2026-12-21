@@ -15,7 +15,7 @@ test('Monday to Sunday full week',()=>{
 });
 test('nutrition is positive and consistent',()=>{
  const n=E.nutrition(index.recipes.burrito,index.ingredients);
- assert.ok(n.kcal>710&&n.kcal<740);
+ assert.ok(n.kcal>690&&n.kcal<730);
  assert.ok(n.protein>55&&n.protein<70);
 });
 test('14 burritos equal 2.8 kg raw chicken and three packs',()=>{
@@ -51,8 +51,8 @@ test('loose produce is rounded to grocery increments',()=>{
 
 test('updated four meal template matches recipe nutrition and grocery quantities',()=>{
  const days=E.defaultDays();const n=E.dayNutrition(days[0],index);
- assert.ok(Math.abs(n.kcal-2524.954)<1e-6);assert.ok(Math.abs(n.protein-177.246)<1e-6);assert.ok(Math.abs(n.carbs-262.156)<1e-6);assert.ok(Math.abs(n.fat-89.1364)<1e-6);
+ assert.ok(Math.abs(n.kcal-2517.554)<1e-6);assert.ok(Math.abs(n.protein-186.376)<1e-6);assert.ok(Math.abs(n.carbs-255.706)<1e-6);assert.ok(Math.abs(n.fat-84.7864)<1e-6);
  const g=Object.fromEntries(E.groceries(days,index).map(x=>[x.id,x.quantity]));
- for(const [key,value] of Object.entries({rice:350,cheese:210,oats:420,milk:2100,whey:175,plainyogurt:1750,almond:84,walnut:140,oliveoil:140,greens:700}))assert.equal(g[key],value);
- assert.equal(g.yogurt,undefined);assert.equal(g.casein,undefined);
+ for(const [key,value] of Object.entries({rice:350,cecil:210,oats:420,proteinmilk:2100,whey:175,yogurt:1400,almond:84,hazelnut:140,oliveoil:140}))assert.equal(g[key],value);
+ for(const id of ['cheese','milk','plainyogurt','walnut','greens','casein'])assert.equal(g[id],undefined);
 });

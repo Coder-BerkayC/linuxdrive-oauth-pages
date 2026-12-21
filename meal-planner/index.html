@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6f1">
-<meta name="app-version" content="4.0.4">
+<meta name="app-version" content="4.0.5">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Yedi günlük yemek planı, tarifler, makro besin hesaplama ve alışveriş listesi.">
 <title>Haftalık Marketim | Beslenme Planlayıcısı</title>
-<link rel="stylesheet" href="./styles.v2.css?v=4.0.4">
+<link rel="stylesheet" href="./styles.v2.css?v=4.0.5">
 <script defer src="./engine.v2.js?v=2.3"></script>
-<script defer src="./kitchen.v2.js?v=2.3"></script>
-<script defer src="./i18n.v3.js?v=4.0.4"></script>
+<script defer src="./kitchen.v2.js?v=2.4"></script>
+<script defer src="./i18n.v3.js?v=4.0.5"></script>
 <script defer src="./energy.v2.js?v=4.0"></script>
-<script defer src="./app.v2.js?v=4.0.4"></script>
+<script defer src="./app.v2.js?v=4.0.5"></script>
 <script defer src="./energy-ui.v2.js?v=4.0"></script>
 </head>
 <body>
 <main>
   <div class="top">
     <span class="brand">HAFTALIK MARKETİM</span>
-    <div class="top-actions"><button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English"><strong>TR</strong> / EN</button><small id="status">Yükleniyor</small><small class="release-label">v4.0.4</small><button id="forceUpdateBtn" type="button" class="update-button" aria-label="Uygulamanın güncel sürümünü yükle">Yenile</button></div>
+    <div class="top-actions"><button id="langToggle" class="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English"><strong>TR</strong> / EN</button><small id="status">Yükleniyor</small><small class="release-label">v4.0.5</small><button id="forceUpdateBtn" type="button" class="update-button" aria-label="Uygulamanın güncel sürümünü yükle">Yenile</button></div>
   </div>
   <section class="hero">
     <span class="small">Yedi günlük kişisel yemek planı</span>
@@ -120,7 +120,7 @@
       <div class="panel">
         <div class="panelheader"><h2>Tarif kitaplığı</h2><button id="kitchenToggleRecipes" class="btn measure-toggle" type="button" aria-pressed="false">Mutfak ölçüsü: Kapalı</button></div>
         <p class="small muted">Tarif seçip porsiyonunu ayarlayabilirsin. Her tarifteki Toplu hazırla düğmesi, seçili haftanın toplam porsiyonuna göre tek seferlik malzeme miktarlarını hesaplar.</p>
-        <p id="recipeMeasuresNote" class="measure-note hidden">1 çay kaşığı 5 ml, 1 tatlı kaşığı 10 ml, 1 yemek kaşığı 15 ml, 1 su bardağı 200 ml kabul edilir. Karşılıklar yaklaşık değerlerdir. Çiğ tavuk gibi hassas porsiyonları tartıyla ölç.</p>
+        <p id="recipeMeasuresNote" class="measure-note hidden">1 çay kaşığı 5 ml, 1 tatlı kaşığı 10 ml, 1 yemek kaşığı 15 ml, 1 su bardağı 200 ml. Tartı yoksa paket üzerindeki net miktarı eşit paylara ayır; bardak, kaşık ve adet ölçüleri yaklaşıktır.</p>
       </div>
       <div id="recipeList"></div>
     </section>

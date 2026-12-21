@@ -29,13 +29,34 @@ const perSpoon={
 function format(id,quantity,unit){
  const n=Number(quantity);if(!Number.isFinite(n)||n<=0)return null;
  if(unit==='ml'){
-   if(id==='milk'||id==='oliveoil')return {label:'yaklaşık '+volume(n,'liquid'),note:'Standart su bardağı 200 ml'};
+   if(id==='milk'||id==='proteinmilk'||id==='oliveoil')return {label:'yaklaşık '+volume(n,'liquid'),note:'Standart su bardağı 200 ml'};
    return null;
  }
+ if(unit==='adet'){
+   const names={tortilla:'büyük lavaş',banana:'orta boy muz',apple:'orta boy elma',egg:'orta boy yumurta',lemon:'orta boy limon'};
+   return {label:quarter(n)+' '+(names[id]||'adet'),note:'Sayı zaten tarifteki adet miktarıdır'};
+ }
  if(unit!=='g')return null;
- if(id==='chicken')return null; // Protein portions need weighing; cup estimates are unreliable.
+ const packShare=(size,pack)=>{
+   const pct=Math.round(n/size*100),whole=Math.floor(pct/100),remainder=pct%100;
+   const label=whole?(whole+' × '+pack+(remainder?' + %'+remainder+' paket payı':'')):'%'+remainder+' paket payı ('+pack+')';
+   return {label:'yaklaşık '+label,note:'Paket boyu değişirse oranı yeniden hesapla'};
+ };
+ if(id==='chicken'){
+   if(n===200)return {label:'1 kg paketin beşte biri',note:'Paketin net miktarına göre eşit paylaştır'};
+   return packShare(1000,'1 kg paket');
+ }
+ if(id==='cecil'){
+   if(n===15)return {label:'250 g paketi 16 eşit parçaya ayır, 1 parça',note:'Paket boyu değişirse oranı yeniden hesapla'};
+   return packShare(250,'250 g paket');
+ }
+ if(id==='yogurt'&&n===200)return {label:'500 g kasenin beşte ikisi',note:'Kıvamına ve paket etiketine göre değişir'};
+ if(id==='yogurt'&&n>=100)return packShare(500,'500 g kase');
+ if(id==='walnut')return {label:'yaklaşık '+Math.max(1,Math.round(n/2))+' yarım ceviz içi',note:'Ceviz büyüklüğüne göre değişir'};
+ if(id==='hazelnut')return {label:'yaklaşık '+Math.max(1,Math.round(n/1.35))+' fındık içi',note:'Fındık büyüklüğüne göre değişir'};
+ if(id==='whey'&&n===25)return {label:'yaklaşık 30 g ölçeğin 5/6’sı veya 33 g ölçeğin 3/4’ü',note:'Ürün etiketindeki ölçeği kontrol et'};
  if(id==='casein'||id==='whey'){
-   return {label:'yaklaşık '+quarter(n/30)+' ürün ölçeği',note:'30 g ölçek varsayımı; ürün etiketini kontrol et'};
+   return {label:'yaklaşık '+quarter(n/30)+' ürün ölçeği',note:'30 g ölçek varsayımı; BigJoy için 33 veya 35 g olabilir, etiketi kontrol et'};
  }
  if(id==='almond'){
    return {label:'yaklaşık '+Math.round(n/1.2)+' badem',note:'Badem büyüklüğüne göre değişir'};

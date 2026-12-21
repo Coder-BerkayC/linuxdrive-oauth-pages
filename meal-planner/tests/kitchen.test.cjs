@@ -25,13 +25,31 @@ test('protein powder uses its own scoop, not generic tablespoon density',()=>{
 test('ten grams almonds uses pieces',()=>{
  assert.match(K.format('almond',10,'g').label,/8 badem/);
 });
-test('raw chicken stays in grams and has no misleading volume conversion',()=>{
- assert.equal(K.format('chicken',200,'g'),null);
+test('raw chicken uses package shares rather than volume',()=>{
+ assert.match(K.format('chicken',200,'g').label,/beşte biri/);
+ assert.match(K.format('chicken',2000,'g').label,/2 × 1 kg paket/);
 });
-test('not applicable to count based ingredients',()=>{
- assert.equal(K.format('egg',2,'adet'),null);
+test('count based ingredients have understandable household labels',()=>{
+ assert.match(K.format('egg',2,'adet').label,/2 orta boy yumurta/);
 });
 test('negative and nonfinite inputs do not emit kitchen amounts',()=>{
  assert.equal(K.format('oats',-2,'g'),null);
  assert.equal(K.format('oats',NaN,'g'),null);
+});
+
+test('new ingredients have kitchen measures for one serving and batches',()=>{
+ assert.match(K.format('cecil',15,'g').label,/16 eşit parçaya/);
+ assert.match(K.format('cecil',150,'g').label,/%60/);
+ assert.match(K.format('proteinmilk',300,'ml').label,/1 ½ su bardağı/);
+ assert.match(K.format('hazelnut',20,'g').label,/15 fındık içi/);
+ assert.match(K.format('yogurt',200,'g').label,/beşte ikisi/);
+ assert.match(K.format('yogurt',1000,'g').label,/2 × 500 g kase/);
+});
+test('all catalog ingredients have a nonempty measure for every positive recipe quantity and a five-serving batch',()=>{
+ const cfg=require('../catalog.v2.json'), used=new Set();
+ for(const r of cfg.recipes)for(const [id,q] of r.ingredients){
+   const i=cfg.ingredients.find(v=>v.id===id); used.add(id);
+   for(const factor of [0.5,1,5,14])assert.ok(K.format(id,q*factor,i.unit)?.label,id);
+ }
+ for(const i of cfg.ingredients)assert.ok(K.format(i.id,i.unit==='adet'?1:30,i.unit)?.label,i.id);
 });
